@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openweather-api-artem38180"
+dynamic = ["version"]
+description = "Lightweight Python client for the OpenWeatherMap API with typed models and zero runtime dependencies."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Artem38180" }
+]
+keywords = ["openweather", "openweathermap", "weather", "api", "client"]
+requires-python = ">=3.8"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "flake8>=6.0",
+    "mypy>=1.0",
+    "build>=1.0",
+    "twine>=4.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Artem38180/openweather-api-artem38180"
+Repository = "https://github.com/Artem38180/openweather-api-artem38180"
+Issues = "https://github.com/Artem38180/openweather-api-artem38180/issues"
+Documentation = "https://github.com/Artem38180/openweather-api-artem38180#readme"
+
+[tool.setuptools.dynamic]
+version = { attr = "openweather_artem38180.__version__.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+openweather_artem38180 = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=openweather_artem38180 --cov-report=term-missing"
+
+[tool.coverage.run]
+branch = true
+source = ["src/openweather_artem38180"]
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 95
